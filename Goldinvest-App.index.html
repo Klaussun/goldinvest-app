@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>Goldinvest einfach erklärt – Lern- &amp; Vergleichs-App | Klaus Zehentner</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --gold: #c89b3c;
+      --gold-dark: #9c7422;
+      --gold-light: #fdf6e7;
+      --bank: #2b5b84;
+      --bank-light: #eef5fb;
+      --cycle: #2e6f40;
+      --cycle-light: #eef7f0;
+      --text: #22252a;
+      --muted: #616770;
+      --border: #e5dfd3;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    .hero {
+      position: relative;
+      min-height: 260px;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(135deg, #1f242d, #323946);
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: linear-gradient(to top, rgba(20, 24, 31, 0.9), rgba(20, 24, 31, 0.35));
+      color: #fff;
+      padding: 26px 20px;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.85rem; color: #f7d683; }
+    .hero p { margin: 0; color: #e5e9f0; font-size: 0.98rem; }
+
+    .container { max-width: 1040px; margin: 22px auto; padding: 0 16px 48px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      flex: 1; min-width: 180px; padding: 12px 14px; border: 1px solid var(--border);
+      background: var(--card); border-radius: 10px; cursor: pointer; font-weight: 600;
+      color: var(--text); transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--gold); color: #fff; border-color: var(--gold-dark); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h2 { margin-top: 0; font-size: 1.25rem; color: var(--gold-dark); }
+    .sub { font-size: 0.88rem; color: var(--muted); }
+
+    .gram-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    .gram-btn {
+      padding: 8px 13px; border: 1px solid var(--border); background: #fff;
+      border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.15s;
+    }
+    .gram-btn:hover { border-color: var(--gold); }
+    .gram-btn.selected { background: var(--gold); color: #fff; border-color: var(--gold-dark); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-weight: 600; font-size: 0.92rem; }
+    input, select {
+      padding: 10px 12px; border: 1px solid #d4cdc0; border-radius: 8px;
+      font-size: 1rem; background: #fff;
+    }
+
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .box-gold { background: var(--gold-light); border: 1px solid #e6cf98; border-radius: 12px; padding: 14px; }
+    .box-bank { background: var(--bank-light); border: 1px solid #c5dcf0; border-radius: 12px; padding: 14px; }
+    .box-cycle { background: var(--cycle-light); border: 1px solid #b9dec3; border-radius: 12px; padding: 14px; }
+    .big { font-size: 1.4rem; font-weight: 700; margin: 4px 0; }
+
+    .slider-box { background: var(--gold-light); padding: 16px; border-radius: 10px; border: 1px solid #ead8ad; }
+    input[type="range"] { width: 100%; accent-color: var(--gold-dark); margin: 10px 0; cursor: pointer; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi { background: #faf9f6; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .kpi .num { font-size: 1.5rem; font-weight: 700; color: var(--gold-dark); }
+    .coop-visual {
+      margin-top: 16px; padding: 14px; background: #fffdf8; border: 1px dashed var(--gold);
+      border-radius: 10px; font-size: 1.25rem; word-break: break-word;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #faf8f3; }
+
+    .ref-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #fffdf8, #fdf5e2);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .ref-info { flex: 1; min-width: 260px; }
+    .ref-info h3 { margin: 0 0 6px; color: var(--gold-dark); font-size: 1.1rem; }
+    .ref-link {
+      display: inline-block;
+      margin: 6px 0 10px;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid #e2cfa2;
+      border-radius: 8px;
+      color: #1f242d;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .ref-link:hover { border-color: var(--gold-dark); background: var(--gold-light); }
+    .ref-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn-gold {
+      background: var(--gold); color: #fff; border: none; border-radius: 8px;
+      padding: 9px 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-block; font-size: 0.9rem;
+    }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline {
+      background: #fff; color: var(--gold-dark); border: 1px solid var(--gold);
+      border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+
+    .custom-ref-box {
+      background: #ffffff;
+      border: 1px dashed #d6bc82;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .custom-ref-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .custom-ref-row input {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .ref-qr {
+      background: #ffffff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      min-width: 174px;
+    }
+    .ref-qr img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .ref-qr span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .copyright-footer {
+      margin-top: 28px;
+      background: #1f242d;
+      color: #e5e9f0;
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-size: 0.9rem;
+    }
+    .copyright-footer strong { color: #f7d683; }
+    .copyright-footer a { color: #f7d683; text-decoration: none; }
+    .copyright-footer a:hover { text-decoration: underline; }
+    .copyright-notice {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.84rem;
+      color: #cbd2dc;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img src="photo_2026-12-15_21-33-26.jpg" alt="Verschneiter Hühnerstall mit goldenen Hühnern und Eiern" />
+    <div class="hero-overlay">
+      <h1>🐔 Goldinvest einfach erklärt</h1>
+      <p>Goldpreisrechner (999er / 24k) · 60-Tage-Zyklus (8 % Ertrag) · 24-Monats-Hühnerstall · Tagesgeld (DE)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="showTab('tab-rechner', this)">1. Goldpreis &amp; Tagesgeld</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab-60tage', this)">2. 60-Tage-Zyklus (8 % Ertrag)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab-stall', this)">3. 24-Monats-Hühnerstall</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab-vergleich', this)">4. Vergleich &amp; Hinweise</button>
+    </div>
+
+    <section id="tab-rechner" class="section active">
+      <div class="card">
+        <h2>1. Goldpreisrechner (Feinheit: 999er Gold / 24 Karat) vs. Tagesgeldkonto</h2>
+        <p class="sub">
+          Referenzwerte (Stand 15.12.2026, Quelle: goldpreis.de): 999er Feingold ca. 110,92 €/g (1-g-Barren im Handel ab ca. 116,18 €).
+        </p>
+
+        <label>Schnellwahl Grammatur (Feingoldbarren 999.9):</label>
+        <div class="gram-grid" id="gramButtons"></div>
+
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label for="gramInput">Menge in Gramm (g) – Feinheit: 999er Gold (24 Karat)</label>
+              <input type="number" id="gramInput" min="0.1" step="0.1" value="1" oninput="syncGramFromInput()" />
+            </div>
+            <div class="field">
+              <label for="goldPriceInput">Aktueller Tagespreis je Gramm (EUR)</label>
+              <input type="number" id="goldPriceInput" min="1" step="0.01" value="116.18" oninput="recalc()" />
+            </div>
+            <div class="field">
+              <label for="goldGrowthInput">Angenommene Gold-Wertentwicklung (% p. a.)</label>
+              <input type="number" id="goldGrowthInput" step="0.5" value="0.0" oninput="recalc()" />
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label for="tagesgeldRateInput">Tagesgeld-Zins in Deutschland (% p. a.)</label>
+              <input type="number" id="tagesgeldRateInput" min="0" step="0.1" value="2.5" oninput="recalc()" />
+            </div>
+            <div class="field">
+              <label for="yearsInput">Betrachtungszeitraum (Jahre)</label>
+              <input type="number" id="yearsInput" min="1" max="30" step="1" value="1" oninput="recalc()" />
+            </div>
+            <div class="field">
+              <label for="presetSelect">Schnellauswahl Tagesgeld-Kondition (DE)</label>
+              <select id="presetSelect" onchange="applyPreset()">
+                <option value="2.5">Standard / Bestandskunde (~2,5 % p. a.)</option>
+                <option value="4.0">Aktionszins Neukunde (~4,0 % p. a.)</option>
+                <option value="4.25">Top-Aktionszins (~4,25 % p. a.)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="box-gold">
+            <div class="sub">Startwert Goldbarren (<span id="selectedGramLabel">1 g</span> · 999er)</div>
+            <div class="big" id="goldStartOut">116,18 €</div>
+            <div class="sub" id="goldEndOut">Nach 1 Jahr: 116,18 €</div>
+          </div>
+          <div class="box-bank">
+            <div class="sub">Tagesgeldkonto (gleicher Startbetrag)</div>
+            <div class="big" id="bankEndOut">119,08 €</div>
+            <div class="sub" id="bankGainOut">Zinsertrag: +2,90 € (vor Steuern)</div>
+          </div>
+        </div>
+      </div>
+      <div class="ref-slot"></div>
+    </section>
+
+    <section id="tab-60tage" class="section">
+      <div class="card">
+        <h2>2. 60-Tage-Zyklus: 8 % Ertrag – „Das Huhn wird nie geschlachtet“</h2>
+        <p>
+          In jedem <strong>60-Tage-Zyklus</strong> wird dein eingesetztes Gold zum aktuellen Tagespreis wieder
+          als „Huhn“ neu gekauft (das Huhn bleibt erhalten), während <strong>8 % Ertrag („goldene Eier“)</strong> ausgeschüttet werden.
+        </p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="cycleCountInput">Anzahl der 60-Tage-Zyklen (1 Zyklus = 60 Tage)</label>
+            <input type="number" id="cycleCountInput" min="1" max="24" step="1" value="3" oninput="recalc60()" />
+          </div>
+          <div class="field">
+            <label for="compoundModeSelect">Verwendung der 8 % Erträge („goldene Eier“)</label>
+            <select id="compoundModeSelect" onchange="recalc60()">
+              <option value="payout">8 % je Zyklus auf Grundbestand ausgeschüttet (€)</option>
+              <option value="reinvest">8 % je Zyklus wieder in zusätzliche „Eier-Hühner“ (g Gold) angelegt</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="box-cycle">
+            <div class="sub">Erhaltenes „Huhn“ (Grundbestand)</div>
+            <div class="big" id="cycleBaseGoldOut">1,00 g</div>
+            <div class="sub" id="cycleBaseEuroOut">Wird nie geschlachtet</div>
+          </div>
+          <div class="box-gold">
+            <div class="sub">Ausgeschüttete 8-%-Erträge („Eier“)</div>
+            <div class="big" id="cycleYieldEuroOut">0,00 €</div>
+            <div class="sub" id="cycleYieldGoldOut">Entspricht: 0,00 g Gold</div>
+          </div>
+          <div class="box-bank">
+            <div class="sub">Betrachteter Zeitraum</div>
+            <div class="big" id="cycleDaysOut">180 Tage</div>
+            <div class="sub" id="cycleCountLabelOut">3 Zyklen à 60 Tage</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Zyklus</th>
+              <th>Tag</th>
+              <th>„Huhn“ (Grundbestand)</th>
+              <th>8-%-Ertrag („Ei“) in €</th>
+              <th>Kumulierter Ertrag (€)</th>
+            </tr>
+          </thead>
+          <tbody id="cycleTableBody"></tbody>
+        </table>
+      </div>
+      <div class="ref-slot"></div>
+    </section>
+
+    <section id="tab-stall" class="section">
+      <div class="card">
+        <h2>3. 24-Monats-Simulator: 1 Huhn = 1 Gramm Gold</h2>
+        <p>
+          Start mit <strong>3 Hühnern (3 g Gold)</strong>, monatlich <strong>+1 neues Huhn</strong> (nach 24 Monaten = <strong>27 Hühner / 27 g Gold</strong>)
+          und <strong>4 goldene Eier</strong> pro Huhn &amp; Monat.
+        </p>
+
+        <div class="slider-box">
+          <label for="monthSlider"><strong>Laufzeit wählen: Monat <span id="monthLabel">24</span> von 24</strong></label>
+          <input type="range" id="monthSlider" min="0" max="24" value="24" oninput="updateCoop()" />
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="num" id="kpiChickens">27 g</div>
+            <div class="sub">Hühner im Stall (= Gramm Gold)</div>
+          </div>
+          <div class="kpi">
+            <div class="num" id="kpiMonthlyEggs">108</div>
+            <div class="sub">Eier in diesem Monat (4 je Huhn)</div>
+          </div>
+          <div class="kpi">
+            <div class="num" id="kpiTotalEggs">1.440</div>
+            <div class="sub">Gesammelte Eier bis Monat X</div>
+          </div>
+          <div class="kpi">
+            <div class="num" id="kpiEuroValue">3.136,86 €</div>
+            <div class="sub">Gegenwert Hühner-Gold</div>
+          </div>
+        </div>
+
+        <div class="coop-visual" id="coopIcons"></div>
+      </div>
+      <div class="ref-slot"></div>
+    </section>
+
+    <section id="tab-vergleich" class="section">
+      <div class="card">
+        <h2>4. Vergleich &amp; Rahmenhinweise</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Kriterium</th>
+              <th>Goldbarren (999er / 24 Karat)</th>
+              <th>Tagesgeldkonto (Deutschland)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Laufende Erträge</strong></td>
+              <td>Kein Zins; Wertänderung über Goldkurs (bzw. Modell-Logik)</td>
+              <td>Laufende Zinsen p. a. (variabel / Aktionen befristet)</td>
+            </tr>
+            <tr>
+              <td><strong>Sicherheit &amp; Schwankung</strong></td>
+              <td>Sachwert mit Kursschwankungen &amp; Verwahrung</td>
+              <td>Kein Kursrisiko des Guthabens; Einlagensicherung bis 100.000 €</td>
+            </tr>
+            <tr>
+              <td><strong>Verfügbarkeit</strong></td>
+              <td>Verkauf / Auslieferung nach Bedingungen</td>
+              <td>Täglich verfügbar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ref-slot"></div>
+    </section>
+
+    <footer class="copyright-footer">
+      <div>
+        <strong>Konzept, Idee &amp; Urheberrecht:</strong> „Goldinvest einfach erklärt“ – Eigenes Lern- &amp; Erklärkonzept von
+        <strong>Klaus Zehentner</strong>, 83342 Tacherting ·
+        E-Mail: <a href="mailto:klauszehentner@trustgold.network">klauszehentner@trustgold.network</a>
+      </div>
+      <div class="copyright-notice">
+        © 2026 Klaus Zehentner · Alle Rechte vorbehalten. Dieses Konzept, die bildliche Darstellung sowie der Aufbau und Quellcode dieser Web-App sind geistiges Eigentum des Urhebers.
+        <strong>Eine Weiterverbreitung, Vervielfältigung oder Veränderung ohne vorherige ausdrückliche Freigabe durch Klaus Zehentner ist nicht gestattet.</strong>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const quickGrams = [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000];
+    let activeGram = 1;
+
+    const defaultReferralUrl = "https://my.trustgold.international/r/90002308";
+    const storageKeyRef = "goldinvest_custom_ref_link_v1";
+
+    function isValidHttpUrl(str) {
+      try {
+        const u = new URL(str);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function applyQueryRefIfPresent() {
+      const params = new URLSearchParams(window.location.search);
+      const qRef = (params.get("ref") || "").trim();
+      if (qRef && isValidHttpUrl(qRef)) {
+        try { localStorage.setItem(storageKeyRef, qRef); } catch {}
+      }
+    }
+
+    function getActiveRefUrl() {
+      try {
+        const saved = localStorage.getItem(storageKeyRef);
+        if (saved && isValidHttpUrl(saved.trim())) return saved.trim();
+      } catch {}
+      return defaultReferralUrl;
+    }
+
+    function getQrImageUrl(url) {
+      return "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&data=" + encodeURIComponent(url);
+    }
+
+    const fmtEur = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    const fmtGram = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' g';
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function renderReferralCards() {
+      const currentUrl = getActiveRefUrl();
+      const isCustom = currentUrl !== defaultReferralUrl;
+      const qrSrc = getQrImageUrl(currentUrl);
+      const safeUrl = escapeAttr(currentUrl);
+
+      const html = `
+        <div class="ref-card">
+          <div class="ref-info">
+            <h3>🔗 Direkt starten &amp; Empfehlungslink nutzen</h3>
+            <p class="sub" style="margin:0;">Scanne den QR-Code mit dem Smartphone oder öffne direkt den hinterlegten Empfehlungslink:</p>
+            <a class="ref-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>
+            <div class="ref-actions">
+              <a class="btn-gold" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Jetzt Link öffnen</a>
+              <button type="button" class="btn-outline" onclick="copyRefLink(this)">Link kopieren</button>
+            </div>
+
+            <div class="custom-ref-box">
+              <label style="font-size:0.84rem; color:var(--gold-dark);">
+                ✏️ Eigenen REF-Link eintragen &amp; speichern ${isCustom ? '(Aktuell: eigener Link aktiv)' : '(Standard-Link aktiv)'}:
+              </label>
+              <div class="custom-ref-row">
+                <input type="url" class="custom-ref-input" placeholder="https://my.trustgold.international/r/DEINE-ID" value="${isCustom ? safeUrl : ''}" />
+                <button type="button" class="btn-gold" onclick="saveCustomRef(this)">Speichern</button>
+                ${isCustom ? '<button type="button" class="btn-outline" onclick="resetCustomRef()">Standard</button>' : ''}
+              </div>
+              <div class="sub" style="margin-top:6px;">Hinweis: Wird lokal im Browser dieses Geräts gespeichert (optional auch per <code>?ref=https://...</code> in der Adresse).</div>
+            </div>
+          </div>
+          <div class="ref-qr">
+            <img src="${escapeAttr(qrSrc)}" alt="QR-Code Empfehlungslink" />
+            <span>QR-Code scannen</span>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.ref-slot').forEach(slot => {
+        slot.innerHTML = html;
+      });
+    }
+
+    function saveCustomRef(btn) {
+      const box = btn.closest('.custom-ref-box');
+      const input = box.querySelector('.custom-ref-input');
+      const val = (input.value || '').trim();
+      if (!isValidHttpUrl(val)) {
+        alert('Bitte einen gültigen Link mit https:// oder http:// eingeben.');
+        return;
+      }
+      try { localStorage.setItem(storageKeyRef, val); } catch {}
+      renderReferralCards();
+    }
+
+    function resetCustomRef() {
+      try { localStorage.removeItem(storageKeyRef); } catch {}
+      renderReferralCards();
+    }
+
+    function copyRefLink(btn) {
+      const text = getActiveRefUrl();
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = '✓ Kopiert!';
+        setTimeout(() => { btn.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function initGramButtons() {
+      const wrap = document.getElementById('gramButtons');
+      quickGrams.forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gram-btn' + (g === activeGram ? ' selected' : '');
+        btn.textContent = g.toLocaleString('de-DE') + ' g';
+        btn.dataset.gram = g;
+        btn.onclick = () => {
+          activeGram = g;
+          document.getElementById('gramInput').value = g;
+          highlightGramButton(g);
+          recalc();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function highlightGramButton(val) {
+      document.querySelectorAll('.gram-btn').forEach(b => {
+        b.classList.toggle('selected', parseFloat(b.dataset.gram) === val);
+      });
+    }
+
+    function syncGramFromInput() {
+      const val = parseFloat(document.getElementById('gramInput').value) || 0;
+      activeGram = val;
+      highlightGramButton(val);
+      recalc();
+    }
+
+    function applyPreset() {
+      document.getElementById('tagesgeldRateInput').value = document.getElementById('presetSelect').value;
+      recalc();
+    }
+
+    function recalc() {
+      const grams = Math.max(0, parseFloat(document.getElementById('gramInput').value) || 0);
+      const pricePerGram = Math.max(0, parseFloat(document.getElementById('goldPriceInput').value) || 0);
+      const goldGrowth = (parseFloat(document.getElementById('goldGrowthInput').value) || 0) / 100;
+      const bankRate = Math.max(0, parseFloat(document.getElementById('tagesgeldRateInput').value) || 0) / 100;
+      const years = Math.max(1, parseInt(document.getElementById('yearsInput').value, 10) || 1);
+
+      const startAmount = grams * pricePerGram;
+      const goldEnd = startAmount * Math.pow(1 + goldGrowth, years);
+      const bankEnd = startAmount * Math.pow(1 + bankRate, years);
+      const bankGain = bankEnd - startAmount;
+
+      document.getElementById('selectedGramLabel').textContent = grams.toLocaleString('de-DE') + ' g';
+      document.getElementById('goldStartOut').textContent = fmtEur(startAmount);
+      document.getElementById('goldEndOut').textContent = `Nach ${years} ${years === 1 ? 'Jahr' : 'Jahren'}: ${fmtEur(goldEnd)}`;
+      document.getElementById('bankEndOut').textContent = fmtEur(bankEnd);
+      document.getElementById('bankGainOut').textContent = `Zinsertrag: +${fmtEur(bankGain)} (vor Steuern)`;
+
+      recalc60();
+      updateCoop();
+    }
+
+    function recalc60() {
+      const baseGrams = Math.max(0, parseFloat(document.getElementById('gramInput').value) || 0);
+      const pricePerGram = Math.max(0.01, parseFloat(document.getElementById('goldPriceInput').value) || 116.18);
+      const cycles = Math.max(1, Math.min(24, parseInt(document.getElementById('cycleCountInput').value, 10) || 1));
+      const mode = document.getElementById('compoundModeSelect').value;
+
+      let activeGoldGrams = baseGrams;
+      let totalYieldEur = 0;
+      const tbody = document.getElementById('cycleTableBody');
+      tbody.innerHTML = '';
+
+      for (let i = 1; i <= cycles; i++) {
+        const cycleGoldBase = mode === 'reinvest' ? activeGoldGrams : baseGrams;
+        const cycleValueEur = cycleGoldBase * pricePerGram;
+        const cycleYieldEur = cycleValueEur * 0.08;
+        totalYieldEur += cycleYieldEur;
+
+        if (mode === 'reinvest') {
+          activeGoldGrams += cycleYieldEur / pricePerGram;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Zyklus ${i}</td>
+          <td>Tag ${i * 60}</td>
+          <td>${fmtGram(baseGrams)} (erhalten)</td>
+          <td>${fmtEur(cycleYieldEur)}</td>
+          <td>${fmtEur(totalYieldEur)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      const totalYieldGrams = totalYieldEur / pricePerGram;
+
+      document.getElementById('cycleBaseGoldOut').textContent = fmtGram(baseGrams);
+      document.getElementById('cycleBaseEuroOut').textContent = `Aktueller Wert: ${fmtEur(baseGrams * pricePerGram)} (bleibt erhalten)`;
+      document.getElementById('cycleYieldEuroOut').textContent = fmtEur(totalYieldEur);
+      document.getElementById('cycleYieldGoldOut').textContent = `Entspricht ca. ${fmtGram(totalYieldGrams)} zum Tagespreis`;
+      document.getElementById('cycleDaysOut').textContent = (cycles * 60) + ' Tage';
+      document.getElementById('cycleCountLabelOut').textContent = `${cycles} ${cycles === 1 ? 'Zyklus' : 'Zyklen'} à 60 Tage`;
+    }
+
+    function updateCoop() {
+      const m = parseInt(document.getElementById('monthSlider').value, 10);
+      document.getElementById('monthLabel').textContent = m;
+
+      const chickens = 3 + m;
+      const monthlyEggs = chickens * 4;
+
+      let totalEggs = 0;
+      for (let i = 1; i <= m; i++) {
+        totalEggs += (3 + i) * 4;
+      }
+
+      const pricePerGram = Math.max(0, parseFloat(document.getElementById('goldPriceInput').value) || 0);
+      const goldEuroValue = chickens * pricePerGram;
+
+      document.getElementById('kpiChickens').textContent = chickens + ' g';
+      document.getElementById('kpiMonthlyEggs').textContent = monthlyEggs;
+      document.getElementById('kpiTotalEggs').textContent = totalEggs.toLocaleString('de-DE');
+      document.getElementById('kpiEuroValue').textContent = fmtEur(goldEuroValue);
+      document.getElementById('coopIcons').textContent = '🐔'.repeat(chickens);
+    }
+
+    applyQueryRefIfPresent();
+    renderReferralCards();
+    initGramButtons();
+    recalc();
+  </script>
+</body>
+</html>
